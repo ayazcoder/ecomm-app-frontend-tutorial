@@ -104,9 +104,9 @@ const Products = () => (
             // Default 1 column on xs/sm (mobile)
             grid-cols-1 
             // 3 columns on medium screens and up (md:)
-            md:grid-cols-3 
+            md:grid-cols-2
             // 4 columns on large screens and up (lg:)
-            lg:grid-cols-4
+            lg:grid-cols-3
         " 
         style={{ backgroundColor: '#0F172A' }}
     >
