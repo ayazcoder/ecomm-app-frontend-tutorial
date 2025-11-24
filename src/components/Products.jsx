@@ -1,6 +1,9 @@
 import ProductCard from "./ProductCard";
 import MobileImage from '../assets/images/mobile.jpg'
 import LaptopImage from '../assets/images/laptop.jpg'
+import Button from "./Button/Button";
+import { useState } from "react";
+import AddProductForm from "./Forms/AddProductForm";
 // Example Data for a Laptop and a Mobile
 const laptopData = [{
     imageSrc: LaptopImage, // Replace with a real path or leave empty
@@ -91,11 +94,27 @@ const mobileData = [{
     price: '$1,799'
 }
 ]
+const Products = () => {
+    const [showForm, setShowForm] = useState(false)
+    console.log('showForm', showForm)
+    return (
+    
+    <div className="mt-20">
+       {
+        showForm ? <AddProductForm setShowForm={setShowForm}/> : (
+       <>
+        <div className="px-3 pb-3">
+            <Button
+                label="Add New Product"
+                bgcolor="bg-[#1E293B] hover:bg-[#334155]"
+                color="text-white"
+                type="button"
+                onClick={() => setShowForm(true)}
+            />
 
-
-const Products = () => (
-    <div 
-        className="
+        </div>
+        <div
+            className="
             w-full 
             py-12 
             px-4 
@@ -107,12 +126,15 @@ const Products = () => (
             md:grid-cols-2
             // 4 columns on large screens and up (lg:)
             lg:grid-cols-3
-        " 
-        style={{ backgroundColor: '#0F172A' }}
-    >
-        {[...(laptopData || []), ...(mobileData || [])].map((prod, index) => (
-            <ProductCard key={index} product={prod} /> 
-        ))}
+        "
+            style={{ backgroundColor: '#0F172A' }}
+        >
+            {[...(laptopData || []), ...(mobileData || [])].map((prod, index) => (
+                <ProductCard key={index} product={prod} />
+            ))}
+        </div>
+        </>
+       )}
     </div>
-);
+)};
 export default Products
