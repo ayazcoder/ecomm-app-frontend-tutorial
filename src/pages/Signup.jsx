@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from '../components/Button/Button'
 import InputField from '../components/InputFields/InputField'
+import { auth } from '../api/apiService'
 
 const Signup = ({ setIsLogin }) => {
   const [email, setEmail] = useState(null)
@@ -9,8 +10,16 @@ const Signup = ({ setIsLogin }) => {
   const [userName, setUserName] = useState(null)
   const [confirmPassword, setConfirmPassword] = useState(null)
 
-  const handleClick = (value) => {
-    alert(`${value} Clicked`)
+  const handleClick = async (value) => {
+    // alert(`${value} Clicked`)
+    try {
+      const res = await auth.signup(email, password, userName, contact)
+      console.log('res', res)
+      setIsLogin(true)
+      alert('Signup Successful! Please login to continue.')
+    } catch (error) {
+      console.log('Error', error)
+    }
   }
 
   return (
